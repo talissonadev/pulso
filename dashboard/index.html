@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulso · satisfação que vira ranking (demo)</title>
+  <meta name="description" content="Demo do Pulso: a satisfação do cliente (CSAT e NPS) ligada a quem atendeu e transformada em ranking do time, no mês e no ano. Dados de uma empresa fictícia.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 17h6l3-7 4 13 3-8h10' fill='none' stroke='%23F2C45C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data/pulso.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#ranking" data-i18n="skip">Pular para o ranking</a>
+
+  <header class="topo">
+    <a class="marca" href="https://github.com/talissonadev/pulso" aria-label="Pulso no GitHub">
+      <svg class="marca-icone" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".28"/>
+        <path d="M5 17h5l3-7 4 13 3-8h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Pulso</span>
+    </a>
+    <p class="selo" data-i18n="fictional">Cidadela · empresa fictícia · dados de exemplo</p>
+    <button class="idioma" type="button" id="idioma">EN</button>
+  </header>
+
+  <main class="pagina">
+    <section class="abertura">
+      <p class="sobretitulo" data-i18n="eyebrow">CSAT · NPS · ranking do time</p>
+      <h1 data-i18n="title">Satisfação do cliente que vira ranking do time</h1>
+      <p class="lide" data-i18n="lead">Cada resposta de pesquisa fica ligada ao gestor e ao social media que atenderam o cliente. Junto com produtividade, renovações, vendas e receita retida, ela vira pontos no mês e no acumulado do ano.</p>
+    </section>
+
+    <section class="controles" id="controles" aria-label="Filtros">
+      <label class="campo">
+        <span data-i18n="month">Mês</span>
+        <select id="ciclo"></select>
+      </label>
+      <div class="segmento" role="group" id="escopo" aria-label="Período">
+        <button type="button" data-valor="month" data-i18n="scopeMonth">No mês</button>
+        <button type="button" data-valor="ytd" data-i18n="scopeYtd">No ano</button>
+      </div>
+      <div class="segmento" role="group" id="papel" aria-label="Time">
+        <button type="button" data-valor="account_manager" data-i18n="managers">Gestores</button>
+        <button type="button" data-valor="social_media" data-i18n="social">Social media</button>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis" aria-label="Indicadores da empresa"></section>
+
+    <div class="grade">
+      <section class="painel principal" aria-labelledby="titulo-ranking">
+        <div class="painel-topo">
+          <h2 id="titulo-ranking" data-i18n="ranking">Ranking</h2>
+          <p class="nota" id="nota-escopo"></p>
+        </div>
+        <ol class="podio" id="podio"></ol>
+        <ol class="lista" id="ranking"></ol>
+      </section>
+
+      <aside class="lateral">
+        <section class="painel" aria-labelledby="titulo-grafico">
+          <h2 id="titulo-grafico" data-i18n="trend">NPS e CSAT no ano</h2>
+          <div class="grafico" id="grafico"></div>
+        </section>
+        <section class="painel" aria-labelledby="titulo-regras">
+          <h2 id="titulo-regras" data-i18n="rules">Como os pontos são calculados</h2>
+          <ul class="regras" id="regras"></ul>
+          <p class="nota" data-i18n="rulesNote">As regras ficam num arquivo TOML: mudar a pontuação não exige mudar código.</p>
+        </section>
+      </aside>
+    </div>
+
+    <p class="so-leitor" aria-live="polite" id="anuncio"></p>
+  </main>
+
+  <footer class="rodape">
+    <p data-i18n-html="footer">Dados fictícios gerados por <code>pulso demo</code>. Código aberto em <a href="https://github.com/talissonadev/pulso">github.com/talissonadev/pulso</a>.</p>
+  </footer>
+</body>
+</html>
