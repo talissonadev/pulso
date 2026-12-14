@@ -1,0 +1,130 @@
+# Pulso scoring rules.
+#
+# Rules are data: change points here, not in code (docs/decisions/0001-rules-as-data.md).
+#
+#   direction = "higher"  a band is reached when value >= threshold (default)
+#   direction = "lower"   a band is reached when value <= threshold (e.g. logo_churn)
+#   min_samples           below this many answers, tasks, renewals or accounts the metric
+#                         does not count that month
+#   per_unit + cap        points per unit (e.g. per sale), never above cap
+#
+# Metrics: csat, nps, person_score, productivity, renewal_rate, sales, nrr, logo_churn.
+# Labels are shown in the dashboard.
+
+version = 1
+
+# Account managers ---------------------------------------------------------
+
+[[roles.account_manager.metrics]]
+key = "csat"
+label = "CSAT"
+min_samples = 3
+bands = [
+  { threshold = 90, points = 30 },
+  { threshold = 80, points = 20 },
+  { threshold = 70, points = 10 },
+]
+
+[[roles.account_manager.metrics]]
+key = "person_score"
+label = "Nota do gestor"
+min_samples = 3
+bands = [
+  { threshold = 4.6, points = 15 },
+  { threshold = 4.2, points = 10 },
+  { threshold = 3.8, points = 5 },
+]
+
+[[roles.account_manager.metrics]]
+key = "productivity"
+label = "Produtividade"
+min_samples = 10
+bands = [
+  { threshold = 95, points = 15 },
+  { threshold = 85, points = 10 },
+  { threshold = 75, points = 5 },
+]
+
+[[roles.account_manager.metrics]]
+key = "renewal_rate"
+label = "Renovação"
+min_samples = 1
+bands = [
+  { threshold = 100, points = 15 },
+  { threshold = 75, points = 10 },
+  { threshold = 50, points = 5 },
+]
+
+[[roles.account_manager.metrics]]
+key = "sales"
+label = "Vendas"
+per_unit = 5
+cap = 15
+
+[[roles.account_manager.metrics]]
+key = "nrr"
+label = "NRR"
+min_samples = 3
+bands = [
+  { threshold = 102, points = 20 },
+  { threshold = 100, points = 12 },
+  { threshold = 97, points = 5 },
+]
+
+# Social media -------------------------------------------------------------
+
+[[roles.social_media.metrics]]
+key = "csat"
+label = "CSAT"
+min_samples = 3
+bands = [
+  { threshold = 90, points = 30 },
+  { threshold = 80, points = 20 },
+  { threshold = 70, points = 10 },
+]
+
+[[roles.social_media.metrics]]
+key = "person_score"
+label = "Nota do social media"
+min_samples = 3
+bands = [
+  { threshold = 4.6, points = 15 },
+  { threshold = 4.2, points = 10 },
+  { threshold = 3.8, points = 5 },
+]
+
+[[roles.social_media.metrics]]
+key = "productivity"
+label = "Produtividade"
+min_samples = 10
+bands = [
+  { threshold = 95, points = 20 },
+  { threshold = 85, points = 12 },
+  { threshold = 75, points = 6 },
+]
+
+[[roles.social_media.metrics]]
+key = "renewal_rate"
+label = "Renovação"
+min_samples = 1
+bands = [
+  { threshold = 100, points = 10 },
+  { threshold = 75, points = 6 },
+  { threshold = 50, points = 3 },
+]
+
+[[roles.social_media.metrics]]
+key = "sales"
+label = "Vendas"
+per_unit = 5
+cap = 10
+
+[[roles.social_media.metrics]]
+key = "nrr"
+label = "NRR"
+min_samples = 3
+bands = [
+  { threshold = 102, points = 15 },
+  { threshold = 100, points = 9 },
+  { threshold = 97, points = 4 },
+]
